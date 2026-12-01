@@ -73,7 +73,9 @@ def main():
         "id": f"{user}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
         "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
-    kaggle("kernels", "push", "-p", str(kd), "--accelerator", "NvidiaTeslaT4")
+    out = kaggle("kernels", "push", "-p", str(kd), "--accelerator", "NvidiaTeslaT4")
+    if "error" in out.lower() or "verif" in out.lower():
+        sys.exit("Kaggle refused the job: " + out)
     t0 = time.time()
     while True:
         time.sleep(60)
@@ -86,6 +88,8 @@ def main():
         if "error" in s or "cancel" in s:
             kaggle("kernels", "output", f"{user}/{slug}", "-p", "ai_out", check=False)
             sys.exit("Kaggle run failed; see ai_out/*.log")
+        if s and not any(k in s for k in ("running", "complete")) and time.time() - t0 > 20 * 60:
+            sys.exit(f"Kaggle never started the job (status '{s}'). Is the Kaggle phone number verified?")
         if time.time() - t0 > 5.5 * 3600:
             sys.exit("Kaggle run took too long")
     kaggle("kernels", "output", f"{user}/{slug}", "-p", "ai_out")
