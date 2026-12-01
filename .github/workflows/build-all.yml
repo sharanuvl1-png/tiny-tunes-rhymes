@@ -3,7 +3,7 @@ name: Make many rhyme videos
 on:
   workflow_dispatch:
   push:
-    paths: ["rhymes/**", "pipeline/**"]
+    paths: ["rhymes/**", "pipeline/music.py", "pipeline/animate.py", "pipeline/characters.py", "pipeline/make.py"]
 
 jobs:
   list:
