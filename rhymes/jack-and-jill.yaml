@@ -1,0 +1,30 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: jack-and-jill
+title: Jack and Jill
+source: public-domain
+tempo_bpm: 100
+key: G
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Jack and Jill went up the hill
+  - To fetch a pail of water.
+  sky: '#87ceeb'
+  picture: Two children walking up a grassy hill with a bucket
+- lines:
+  - Jack fell down and broke his crown,
+  - And Jill came tumbling after.
+  sky: '#87ceeb'
+  picture: Both tumbling gently down the hill, rolling in grass
+- lines:
+  - Up Jack got and home did trot,
+  - As fast as he could caper,
+  sky: '#ffd6a0'
+  picture: Jack running home happily, Momo trotting beside him
+- lines:
+  - Pip and Momo helped them too,
+  - And off they went to play!
+  sky: '#9fe0b0'
+  picture: Everyone playing together at the bottom of the hill

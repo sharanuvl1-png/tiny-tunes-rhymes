@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: five-yellow-bananas
+title: Five Yellow Bananas
+source: original
+tempo_bpm: 116
+key: D
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Five yellow bananas on a tree,
+  - Momo picked one, now there are four, whee!
+  sky: '#9cd8ff'
+  picture: A banana tree with five bananas, Momo reaching
+- lines:
+  - Four yellow bananas, Pip says please,
+  - Pip took one, now there are three!
+  sky: '#9cd8ff'
+  picture: Pip pecking a banana off the branch
+- lines:
+  - Three yellow bananas, one, two, three,
+  - Shared with a monkey, now two, you see!
+  sky: '#a8e0a0'
+  picture: A friendly monkey taking a banana and smiling
+- lines:
+  - Two yellow bananas, yum yum yum,
+  - One for me, and one for my chum!
+  sky: '#a8e0a0'
+  picture: Pip and Momo each holding a banana
+- lines:
+  - No more bananas on the tree,
+  - 'Count again with me: one, two, three!'
+  sky: '#ffe08a'
+  picture: The tree empty, everyone counting on fingers under the sun

@@ -1,0 +1,29 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: hey-diddle-diddle
+title: Hey Diddle Diddle
+source: public-domain
+tempo_bpm: 112
+key: F
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Hey diddle diddle,
+  - The cat and the fiddle,
+  sky: '#1b2a6b'
+  picture: A cat playing a violin under the night sky
+- lines:
+  - The cow jumped over the moon.
+  sky: '#1b2a6b'
+  picture: A happy cow leaping over a big round moon
+- lines:
+  - The little dog laughed
+  - To see such fun,
+  sky: '#24347f'
+  picture: A small dog rolling with laughter on a hill
+- lines:
+  - And the dish ran away
+  - With the spoon!
+  sky: '#1d2d6e'
+  picture: A dish and a spoon running away hand in hand, under the moon

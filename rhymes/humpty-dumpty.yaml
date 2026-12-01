@@ -1,0 +1,30 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: humpty-dumpty
+title: Humpty Dumpty
+source: public-domain
+tempo_bpm: 96
+key: F
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Humpty Dumpty sat on a wall,
+  - Humpty Dumpty had a great fall.
+  sky: '#87ceeb'
+  picture: A round egg sitting on a brick wall, then tumbling
+- lines:
+  - All the king's horses and all the king's men
+  - Couldn't put Humpty together again.
+  sky: '#a8d8ff'
+  picture: Toy horses and toy soldiers scratching their heads
+- lines:
+  - Pip and Momo came to say,
+  - Let's help Humpty mend today!
+  sky: '#ffd6a0'
+  picture: Pip and Momo arriving with a box of sticky tape
+- lines:
+  - A little glue and lots of care,
+  - Now Humpty smiles and sits right there!
+  sky: '#87ceeb'
+  picture: Humpty mended with a plaster, smiling on the wall

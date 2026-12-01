@@ -1,0 +1,30 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: mary-had-a-little-lamb
+title: Mary Had a Little Lamb
+source: public-domain
+tempo_bpm: 104
+key: C
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Mary had a little lamb,
+  - Its fleece was white as snow.
+  sky: '#87ceeb'
+  picture: A girl with a fluffy white lamb in a meadow
+- lines:
+  - And everywhere that Mary went,
+  - The lamb was sure to go.
+  sky: '#87ceeb'
+  picture: The lamb following her along a path, Pip flying along
+- lines:
+  - It followed her to school one day,
+  - Which was against the rule.
+  sky: '#ffe6b3'
+  picture: The lamb peeking into a little school classroom
+- lines:
+  - It made the children laugh and play
+  - To see a lamb at school.
+  sky: '#ffe6b3'
+  picture: Children laughing and patting the lamb, Momo smiling

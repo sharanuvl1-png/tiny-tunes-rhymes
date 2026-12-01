@@ -1,0 +1,35 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: hickory-dickory-dock
+title: Hickory Dickory Dock
+source: public-domain
+tempo_bpm: 108
+key: G
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Hickory, dickory, dock,
+  - The mouse ran up the clock.
+  sky: '#ffe6b3'
+  picture: A tiny mouse running up a tall grandfather clock
+- lines:
+  - The clock struck one,
+  - The mouse ran down,
+  sky: '#ffe6b3'
+  picture: The clock chiming one, the mouse sliding down
+- lines:
+  - Hickory, dickory, dock,
+  - Tick tock, tick tock!
+  sky: '#ffd699'
+  picture: Pip swinging like a pendulum, Momo tapping his foot
+- lines:
+  - The clock struck two,
+  - The mouse said boo!
+  sky: '#ffe6b3'
+  picture: The mouse popping out with a playful boo, Momo giggling
+- lines:
+  - Hickory, dickory, dock,
+  - Tick tock, tick tock!
+  sky: '#ffd699'
+  picture: Everyone dancing around the clock

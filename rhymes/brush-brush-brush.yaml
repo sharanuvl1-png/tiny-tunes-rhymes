@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: brush-brush-brush
+title: Brush Brush Brush Your Teeth
+source: original
+tempo_bpm: 112
+key: C
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Morning comes, the sun is bright,
+  - Time to make our teeth so white!
+  sky: '#ffe9a8'
+  picture: Momo waking up, sun shining through the window
+- lines:
+  - Brush, brush, brush your teeth,
+  - Top and bottom, underneath!
+  sky: '#bfe8ff'
+  picture: Momo brushing teeth with a big toothbrush, foam bubbles
+- lines:
+  - Round and round and up and down,
+  - Sparkly smiles all over town!
+  sky: '#bfe8ff'
+  picture: Pip brushing his beak, sparkles everywhere
+- lines:
+  - Spit and rinse and one big grin,
+  - Brushing time, we always win!
+  sky: '#c8f0d8'
+  picture: Both showing big shiny smiles in the mirror
+- lines:
+  - Brush, brush, brush your teeth,
+  - Top and bottom, underneath!
+  sky: '#bfe8ff'
+  picture: Pip and Momo dancing with toothbrushes

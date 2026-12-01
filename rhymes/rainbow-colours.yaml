@@ -1,0 +1,30 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: rainbow-colours
+title: Rainbow Colours Song
+source: original
+tempo_bpm: 108
+key: G
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Red like a strawberry, sweet and round,
+  - Orange like a pumpkin on the ground.
+  sky: '#9cd8ff'
+  picture: A strawberry and a pumpkin, Pip pointing
+- lines:
+  - Yellow like the sun up high,
+  - Green like leaves that wave goodbye.
+  sky: '#ffe08a'
+  picture: The sun and green leaves waving in the wind
+- lines:
+  - Blue like the sea so wide,
+  - Purple grapes we share inside.
+  sky: '#8fc7ff'
+  picture: Momo splashing in blue sea, a bunch of purple grapes
+- lines:
+  - Colours, colours, all around,
+  - Rainbow colours, look what we found!
+  sky: '#9cd8ff'
+  picture: A big rainbow over Pip and Momo jumping happily

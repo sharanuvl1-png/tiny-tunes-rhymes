@@ -1,0 +1,56 @@
+name: Make many rhyme videos
+# Push new/changed rhyme files -> builds those. Run manually -> builds every rhyme.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["rhymes/**"]
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      rhymes: ${{ steps.pick.outputs.rhymes }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: pick
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = push ] && [ -n "$before" ] && ! echo "$before" | grep -q '^0*$' && git cat-file -e "$before" 2>/dev/null; then
+            files=$(git diff --name-only --diff-filter=AM "$before" "${{ github.sha }}" -- 'rhymes/*.yaml')
+          else
+            files=$(ls rhymes/*.yaml)
+          fi
+          echo "rhymes=$(printf '%s\n' $files | jq -R . | jq -sc 'map(select(length>0))')" >> $GITHUB_OUTPUT
+          echo "$files"
+
+  build:
+    needs: list
+    if: ${{ needs.list.outputs.rhymes != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        rhyme: ${{ fromJson(needs.list.outputs.rhymes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-color-emoji
+          pip install -q numpy pillow pyyaml soundfile pyworld piper-tts
+          mkdir -p voices
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/jenny_dioco/medium
+          curl -sSL -o voices/v.onnx $base/en_GB-jenny_dioco-medium.onnx
+          curl -sSL -o voices/v.onnx.json $base/en_GB-jenny_dioco-medium.onnx.json
+      - id: slug
+        run: echo "slug=$(basename '${{ matrix.rhyme }}' .yaml)" >> $GITHUB_OUTPUT
+      - run: python pipeline/make.py "${{ matrix.rhyme }}" --voice voices/v.onnx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.slug.outputs.slug }}
+          path: out/
+          retention-days: 30

@@ -1,0 +1,35 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: row-row-row-your-boat
+title: Row Row Row Your Boat
+source: public-domain
+tempo_bpm: 104
+key: C
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Row, row, row your boat,
+  - Gently down the stream.
+  sky: '#8fd3ff'
+  picture: Momo rowing a little boat on a calm river, Pip on the bow
+- lines:
+  - Merrily, merrily, merrily, merrily,
+  - Life is but a dream.
+  sky: '#a0dcff'
+  picture: The boat floating past flowers and butterflies
+- lines:
+  - Row, row, row your boat,
+  - Gently down the creek.
+  sky: '#8fd3ff'
+  picture: A small creek with ducks swimming beside the boat
+- lines:
+  - If you see a little duck,
+  - Don't forget to squeak!
+  sky: '#a0dcff'
+  picture: Pip squeaking at a smiling duckling
+- lines:
+  - Row, row, row your boat,
+  - Gently down the stream.
+  sky: '#f6c98b'
+  picture: Rowing home under a golden sunset sun

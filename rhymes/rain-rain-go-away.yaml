@@ -1,0 +1,30 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: rain-rain-go-away
+title: Rain Rain Go Away
+source: public-domain
+tempo_bpm: 100
+key: E
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Rain, rain, go away,
+  - Come again another day.
+  sky: '#7f9fbf'
+  picture: Rain clouds over a village, Momo looking out of a window
+- lines:
+  - Little Momo wants to play,
+  - Rain, rain, go away.
+  sky: '#7f9fbf'
+  picture: Momo holding a ball, looking at the rain
+- lines:
+  - Little Pip wants to fly,
+  - Rain, rain, leave the sky.
+  sky: '#8aaad0'
+  picture: Pip with tiny wings waiting under an umbrella
+- lines:
+  - Here's the sun, hip hooray!
+  - Now it's time to go and play!
+  sky: '#9cd8ff'
+  picture: The sun coming out with a rainbow, both running outside

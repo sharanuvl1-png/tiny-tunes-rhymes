@@ -46,9 +46,41 @@ def photo(path, w, h):
     return im.resize((int(im.width * k), int(im.height * k)))
 
 
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+# keyword in the scene's lyrics/picture -> emoji drawn as a bouncing prop
+PROPS = [("rain", "🌧️"), ("banana", "🍌"), ("strawberr", "🍓"), ("pumpkin", "🎃"), ("grape", "🍇"),
+         ("sheep", "🐑"), ("lamb", "🐑"), ("wool", "🧶"), ("clock", "🕰️"), ("mouse", "🐭"),
+         ("boat", "⛵"), ("duck", "🦆"), ("spider", "🕷️"), ("umbrella", "☂️"), ("rainbow", "🌈"),
+         ("toothbrush", "🪥"), ("teeth", "🪥"), ("bubble", "🫧"), ("tub", "🛁"), ("towel", "🧺"),
+         ("cat", "🐱"), ("fiddle", "🎻"), ("cow", "🐄"), ("dog", "🐶"), ("dish", "🍽️"), ("spoon", "🥄"),
+         ("school", "🏫"), ("egg", "🥚"), ("humpty", "🥚"), ("monkey", "🐒"), ("tree", "🌳"),
+         ("pail", "🪣"), ("bucket", "🪣"), ("horse", "🐴"), ("flower", "🌼"), ("butterfl", "🦋"),
+         ("glue", "🩹"), ("sea", "🌊"), ("leaves", "🍃"), ("cottage", "🏡"), ("ball", "⚽")]
+
+
+@lru_cache(maxsize=64)
+def emoji(ch, size):
+    try:
+        f = ImageFont.truetype(EMOJI_FONT, 109)
+    except OSError:
+        return None
+    im = Image.new("RGBA", (136, 128), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((68, 64), ch, font=f, embedded_color=True, anchor="mm")
+    return im.resize((int(size * 136 / 128), size), Image.LANCZOS)
+
+
+def emoji_props(scene):
+    text = (" ".join(scene["lines"]) + " " + scene.get("picture", "")).lower()
+    out = []
+    for kw, ch in PROPS:
+        if kw in text and ch not in out:
+            out.append(ch)
+    return out[:3]
+
+
 def props_for(scene):
     text = (" ".join(scene["lines"]) + " " + scene.get("picture", "")).lower()
-    return {"moon": "moon" in text, "star": "star" in text and "moon" not in text,
+    return {"rain": "rain" in text and "sun" not in text, "moon": "moon" in text, "star": "star" in text and "moon" not in text,
             "sun": "sun" in text, "dark": sum(rgb(scene["sky"])) < 300}
 
 
@@ -99,7 +131,7 @@ class Renderer:
             k = min(1, (t - ln0["start"]) / 12)
             ox, oy = int((ph.width - w) * (0.5 - 0.3 * k)), int((ph.height - h) * 0.5)
             im = ph.crop((ox, oy, ox + w, oy + h))
-            pr = {"moon": False, "star": False, "sun": False, "dark": False}
+            pr = {"rain": False, "moon": False, "star": False, "sun": False, "dark": False}
         else:
             im = sky(w, h, scene["sky"]).copy()
             pr = props_for(scene)
@@ -133,6 +165,22 @@ class Renderer:
             hill = mixc(rgb(scene["sky"]), (60, 160, 80), 0.75)
             d.ellipse([-w * 0.3, base - 60 * s, w * 0.7, base + h], fill=hill + (255,))
             d.ellipse([w * 0.3, base - 30 * s, w * 1.4, base + h], fill=mixc(hill, (0, 0, 0), 0.12) + (255,))
+        if not img_path.exists():
+            em = emoji_props(scene)
+            spots = ([(0.62, 0.55), (0.82, 0.6), (0.72, 0.42)] if not self.portrait
+                     else [(0.7, 0.5), (0.3, 0.42), (0.75, 0.36)])
+            for k, ch in enumerate(em):
+                size = int((150 if k == 0 else 110) * s)
+                e = emoji(ch, size)
+                if e is None:
+                    break
+                fx, fy = spots[k]
+                bob = math.sin(2 * math.pi * t / (beat * 2) + k) * 10 * s
+                im.paste(e, (int(w * fx - e.width / 2), int(h * fy - e.height / 2 + bob)), e)
+        if pr["rain"]:
+            for x, y, ph_ in self.stars:
+                yy = (y + t * 400 * s + ph_ * 50) % (h * 0.8)
+                d.line([x, yy, x - 4 * s, yy + 18 * s], fill=(220, 235, 255, 200), width=max(1, int(3 * s)))
         singing = ln is not None and t < ln["sing_end"]
         gy = h * (0.66 if self.portrait else 0.62)
         draw_momo(d, w * (0.42 if self.portrait else 0.3), gy, s * 1.1, t, beat, singing and ln["scene"] % 2 == 1)

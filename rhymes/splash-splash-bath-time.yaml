@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: splash-splash-bath-time
+title: Splash Splash Bath Time
+source: original
+tempo_bpm: 110
+key: F
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Splash, splash, in the tub,
+  - Rub a dub, dub dub dub!
+  sky: '#bfe8ff'
+  picture: Momo in a bathtub full of bubbles, splashing
+- lines:
+  - Bubbles on my nose and toes,
+  - Pop! Away the bubble goes!
+  sky: '#cdeeff'
+  picture: Pip popping a bubble on Momo's nose
+- lines:
+  - Wash my ears and wash my feet,
+  - Now I'm clean and smelling sweet!
+  sky: '#cdeeff'
+  picture: Momo washing his big ears with a sponge
+- lines:
+  - Towel on and cosy too,
+  - Bath time, I love you!
+  sky: '#ffd6e8'
+  picture: Momo wrapped in a fluffy towel, Pip hugging him
+- lines:
+  - Splash, splash, in the tub,
+  - Rub a dub, dub dub dub!
+  sky: '#bfe8ff'
+  picture: Both waving from the bubbly bathtub

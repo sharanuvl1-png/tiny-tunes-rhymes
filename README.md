@@ -8,9 +8,10 @@ Nothing is ever uploaded automatically. You review and upload yourself.
 1. GitHub → **Actions** → **Make rhyme video** → **Run workflow**.
 2. Either type an **idea** ("Momo learns to brush his teeth") to write a brand-new rhyme,
    or a **rhyme** file such as `rhymes/twinkle-twinkle.yaml`.
-3. In about 10-20 minutes, download the **rhyme-video** zip from the run page:
+3. To make many at once: add rhyme files to `rhymes/` (each new file is built automatically), or run **Make many rhyme videos** to rebuild all.
+4. In about 10-20 minutes, download the **rhyme-video** zip from the run page:
    `video.mp4` (1080p), `short.mp4` (vertical), `thumbnail.png`, `youtube.txt`, `song.wav`.
-4. Follow [UPLOAD_CHECKLIST.md](UPLOAD_CHECKLIST.md).
+5. Follow [UPLOAD_CHECKLIST.md](UPLOAD_CHECKLIST.md).
 
 Writing new rhymes needs the repo secret `ANTHROPIC_API_KEY`
 (Settings → Secrets and variables → Actions). Building from an existing rhyme file needs nothing.
