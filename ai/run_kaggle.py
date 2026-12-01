@@ -76,6 +76,9 @@ def main():
     out = kaggle("kernels", "push", "-p", str(kd), "--accelerator", "NvidiaTeslaT4")
     if "error" in out.lower() or "verif" in out.lower():
         sys.exit("Kaggle refused the job: " + out)
+    m = re.search(r"kaggle\.com/code/([^/\s]+)/([^/\s]+)", out)
+    if m:  # use the real owner/slug Kaggle reports (the username secret may differ)
+        user, slug = m.group(1), m.group(2)
     t0 = time.time()
     while True:
         time.sleep(60)
