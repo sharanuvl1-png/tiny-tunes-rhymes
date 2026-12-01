@@ -36,7 +36,7 @@ jobs:
         run: |
           [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
           [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
-          pip install -q -U kaggle pyyaml
+          pip install -q -U kaggle six pyyaml
           python ai/run_kaggle.py $(grep -v '^#' ai/queue.txt | grep yaml)
       - name: Save character art (first run only)
         if: steps.keys.outputs.ready == 'yes'

@@ -73,7 +73,7 @@ def main():
         "id": f"{user}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
         "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
-    kaggle("kernels", "push", "-p", str(kd))
+    kaggle("kernels", "push", "-p", str(kd), "--accelerator", "NvidiaTeslaT4")
     t0 = time.time()
     while True:
         time.sleep(60)
