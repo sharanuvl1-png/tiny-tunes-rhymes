@@ -33,7 +33,7 @@ sh(sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformer
 import torch  # noqa: E402
 
 print("GPU:", torch.cuda.get_device_name(0), flush=True)
-BF16 = torch.cuda.is_bf16_supported()
+BF16 = torch.cuda.get_device_capability(0)[0] >= 8  # T4 (7.5) has no real bf16
 
 # ---------- 1. songs ----------
 from acestep.pipeline_ace_step import ACEStepPipeline  # noqa: E402
