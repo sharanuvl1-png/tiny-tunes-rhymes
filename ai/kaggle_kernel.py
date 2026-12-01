@@ -25,7 +25,7 @@ def free():
 # its pins and add its libraries at versions that do.
 sh(sys.executable, "-m", "pip", "install", "-q", "--no-deps", "git+https://github.com/ace-step/ACE-Step.git")
 sh(sys.executable, "-m", "pip", "install", "-q", "datasets", "librosa", "loguru", "pypinyin", "pytorch_lightning",
-   "soundfile", "py3langid", "hangul-romanize", "num2words", "spacy", "click", "peft")
+   "soundfile", "py3langid==0.3.0", "hangul-romanize", "num2words", "spacy", "click", "peft")
 for opt in ("cutlet", "fugashi[unidic-lite]"):  # Japanese helpers; not needed for English
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", opt])
 sh(sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate", "faster-whisper", "rembg", "onnxruntime")
