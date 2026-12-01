@@ -60,6 +60,17 @@ def kaggle(*a, check=True):
     return p.stdout
 
 
+def show_log():
+    for f in Path("ai_out").glob("*.log"):
+        try:
+            rows = json.loads(f.read_text())
+            text = "".join(r.get("data", "") for r in rows)
+        except Exception:
+            text = f.read_text()
+        print("----- Kaggle log (last 80 lines) -----")
+        print("\n".join(text.splitlines()[-80:]))
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     chars = "--characters" in sys.argv or not Path("assets/characters/pip.png").exists()
@@ -90,12 +101,14 @@ def main():
             break
         if "error" in s or "cancel" in s:
             kaggle("kernels", "output", f"{user}/{slug}", "-p", "ai_out", check=False)
-            sys.exit("Kaggle run failed; see ai_out/*.log")
+            show_log()
+            sys.exit("Kaggle run failed; see the log above")
         if s and not any(k in s for k in ("running", "complete")) and time.time() - t0 > 20 * 60:
             sys.exit(f"Kaggle never started the job (status '{s}'). Is the Kaggle phone number verified?")
         if time.time() - t0 > 5.5 * 3600:
             sys.exit("Kaggle run took too long")
     kaggle("kernels", "output", f"{user}/{slug}", "-p", "ai_out")
+    show_log()
 
 
 if __name__ == "__main__":
