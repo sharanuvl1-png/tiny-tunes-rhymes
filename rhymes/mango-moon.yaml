@@ -1,0 +1,23 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: mango-moon
+title: The Mango Moon
+source: original
+tempo_bpm: 104
+key: G
+characters: [Pip, Momo]
+scenes:
+  - lines: ["Look up high, the moon is round,", "Yellow like a mango found!"]
+    sky: "#1d2d6e"
+    picture: "A big round yellow moon shaped a little like a mango, Momo the baby elephant pointing at it with his trunk, picture book style"
+  - lines: ["Pip the parrot flaps and flies,", "Up to touch the mango skies."]
+    sky: "#2a3d8f"
+    picture: "Pip the green parrot flying up towards the mango moon, stars around, playful"
+  - lines: ["Momo stretches, toot toot toot,", "Can his trunk reach mango fruit?"]
+    sky: "#2a3d8f"
+    picture: "Momo standing on tiptoes stretching his trunk to the moon, funny and sweet"
+  - lines: ["No, it's far, but that's alright,", "Mango Moon, you shine so bright!"]
+    sky: "#1d2d6e"
+    picture: "Pip and Momo laughing together on a hill, moon glowing, happy"
+  - lines: ["Close your eyes and count to three,", "Mango Moon, goodnight from me!"]
+    sky: "#141c4c"
+    picture: "Pip and Momo snuggled asleep, moon smiling softly over them"

@@ -1,0 +1,54 @@
+name: Make rhyme video
+on:
+  workflow_dispatch:
+    inputs:
+      rhyme:
+        description: "Rhyme file to build, e.g. rhymes/mango-moon.yaml (leave empty when writing a new one)"
+        required: false
+      idea:
+        description: "OR an idea for a NEW original rhyme, e.g. 'brushing teeth with Momo'"
+        required: false
+  push:
+    paths: ["rhymes/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q numpy pillow pyyaml soundfile pyworld piper-tts
+          mkdir -p voices
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/jenny_dioco/medium
+          curl -sSL -o voices/v.onnx $base/en_GB-jenny_dioco-medium.onnx
+          curl -sSL -o voices/v.onnx.json $base/en_GB-jenny_dioco-medium.onnx.json
+      - name: Write a new rhyme
+        if: ${{ github.event.inputs.idea != '' && github.event_name == 'workflow_dispatch' }}
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          f=$(python pipeline/lyrics.py "${{ github.event.inputs.idea }}")
+          echo "RHYME=$f" >> $GITHUB_ENV
+          git config user.name "rhyme-bot"; git config user.email "rhyme-bot@users.noreply.github.com"
+          git add "$f" && git commit -m "New rhyme: $f" && git push
+      - name: Pick rhyme
+        if: ${{ env.RHYME == '' }}
+        run: |
+          f="${{ github.event.inputs.rhyme }}"
+          [ -z "$f" ] && f=$(git diff --name-only HEAD~1 HEAD -- rhymes | head -1)
+          [ -z "$f" ] && f=rhymes/mango-moon.yaml
+          echo "RHYME=$f" >> $GITHUB_ENV
+      - name: Build song, video, Short, thumbnail
+        run: python pipeline/make.py "$RHYME" --voice voices/v.onnx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rhyme-video
+          path: out/
+          retention-days: 14
