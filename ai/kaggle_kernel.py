@@ -52,12 +52,26 @@ free()
 # ---------- 2. word timings ----------
 from faster_whisper import WhisperModel  # noqa: E402
 
+import glob  # noqa: E402
+import librosa  # noqa: E402
+
 wm = WhisperModel("small.en", device="cuda", compute_type="float16")
 for r in SPEC["rhymes"]:
     d = os.path.join(OUT, r["slug"])
-    segs, _ = wm.transcribe(os.path.join(d, "song.wav"), word_timestamps=True,
-                            initial_prompt=r["plain_lyrics"][:800], vad_filter=False)
-    words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in (s.words or [])]
+    wavs = sorted(glob.glob(os.path.join(d, "*.wav")))
+    print("files:", r["slug"], os.listdir(d), flush=True)
+    if not wavs:
+        continue
+    if wavs[0] != os.path.join(d, "song.wav"):
+        os.rename(wavs[0], os.path.join(d, "song.wav"))
+    try:
+        audio, _ = librosa.load(os.path.join(d, "song.wav"), sr=16000, mono=True)
+        segs, _ = wm.transcribe(audio, word_timestamps=True,
+                                initial_prompt=r["plain_lyrics"][:800], vad_filter=False)
+        words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in (s.words or [])]
+    except Exception as e:  # karaoke falls back to even timing
+        print("whisper failed:", e, flush=True)
+        words = []
     json.dump(words, open(os.path.join(d, "words.json"), "w"))
     print("words:", r["slug"], len(words), flush=True)
 del wm
