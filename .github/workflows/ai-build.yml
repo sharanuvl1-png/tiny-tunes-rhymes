@@ -89,7 +89,7 @@ jobs:
 
   previews:
     needs: video
-    if: always() && needs.video.result != 'skipped'
+    if: ${{ !cancelled() && needs.video.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

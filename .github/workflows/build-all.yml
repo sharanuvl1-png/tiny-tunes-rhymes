@@ -72,7 +72,7 @@ jobs:
   previews:
     # Puts small previews on a side branch so they can be watched/shared easily.
     needs: build
-    if: always()
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
