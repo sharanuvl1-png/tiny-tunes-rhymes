@@ -42,7 +42,7 @@ jobs:
         if: ${{ env.RHYME == '' }}
         run: |
           f="${{ github.event.inputs.rhyme }}"
-          [ -z "$f" ] && f=$(git diff --name-only HEAD~1 HEAD -- rhymes | head -1)
+          [ -z "$f" ] && f=$(git show --name-only --format= HEAD -- rhymes | grep yaml | head -1 || true)
           [ -z "$f" ] && f=rhymes/mango-moon.yaml
           echo "RHYME=$f" >> $GITHUB_ENV
       - name: Build song, video, Short, thumbnail
