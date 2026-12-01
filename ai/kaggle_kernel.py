@@ -55,7 +55,7 @@ from faster_whisper import WhisperModel  # noqa: E402
 import glob  # noqa: E402
 import librosa  # noqa: E402
 
-wm = WhisperModel("small.en", device="cuda", compute_type="float16")
+wm = WhisperModel("small.en", device="cpu", compute_type="int8")  # Kaggle's CUDA libs don't match ctranslate2
 for r in SPEC["rhymes"]:
     d = os.path.join(OUT, r["slug"])
     wavs = sorted(glob.glob(os.path.join(d, "*.wav")))
@@ -82,7 +82,10 @@ from diffusers import StableDiffusionXLPipeline  # noqa: E402
 
 pipe = StableDiffusionXLPipeline.from_pretrained(
     "stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=torch.float16, variant="fp16", use_safetensors=True).to("cuda")
-pipe.enable_vae_slicing()
+try:
+    pipe.vae.enable_slicing()
+except Exception:
+    pass
 NEG = ("text, letters, watermark, signature, logo, photo, realistic, scary, dark horror, "
        "deformed, extra limbs, blurry, lowres, ugly, people, crowd")
 STYLE = SPEC["style"]
