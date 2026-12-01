@@ -139,7 +139,7 @@ class Scene:
         self.pip = sprite(ch / "pip.png", h * hp)
         self.f_lyric = font(int(62 * self.s))
         self.f_title = font(int(110 * self.s))
-        self.f_note = font(int(60 * self.s))
+        self.f_note = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(60 * self.s))
         rng = random.Random(rhyme["slug"])
         self.sparks = [(rng.random(), rng.random(), rng.random()) for _ in range(40)]
 

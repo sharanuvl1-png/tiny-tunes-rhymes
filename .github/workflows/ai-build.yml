@@ -4,7 +4,7 @@ name: Make AI rhyme videos
 on:
   workflow_dispatch:
   push:
-    paths: ["ai/queue.txt"]
+    paths: ["ai/queue.txt", "ai/reuse_run.txt"]
 
 permissions:
   contents: write
@@ -27,8 +27,14 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.keys.outputs.ready == 'yes'
         with: { python-version: "3.11" }
+      - id: reuse
+        run: echo "run=$(grep -v '^#' ai/reuse_run.txt 2>/dev/null | tr -dc 0-9)" >> $GITHUB_OUTPUT
+      - name: Reuse songs and art from an earlier run (ai/reuse_run.txt)
+        if: steps.reuse.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with: { name: ai_out, path: ai_out, run-id: "${{ steps.reuse.outputs.run }}", github-token: "${{ github.token }}" }
       - name: Run on Kaggle GPU
-        if: steps.keys.outputs.ready == 'yes'
+        if: steps.keys.outputs.ready == 'yes' && steps.reuse.outputs.run == ''
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
