@@ -19,9 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: keys
-        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KK: "${{ secrets.KAGGLE_KEY }}" }
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KK: "${{ secrets.KAGGLE_KEY }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
         run: |
-          if [ -z "$KU" ] || [ -z "$KK" ]; then echo "::warning::Add KAGGLE_USERNAME and KAGGLE_KEY secrets first"; echo "ready=no" >> $GITHUB_OUTPUT; else echo "ready=yes" >> $GITHUB_OUTPUT; fi
+          if [ -z "$KU" ] || { [ -z "$KK" ] && [ -z "$KT" ]; }; then echo "::warning::Add KAGGLE_USERNAME plus KAGGLE_API_TOKEN (or KAGGLE_KEY) secrets first"; echo "ready=no" >> $GITHUB_OUTPUT; else echo "ready=yes" >> $GITHUB_OUTPUT; fi
       - id: q
         run: echo "rhymes=$(grep -v '^#' ai/queue.txt | grep yaml | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
@@ -32,8 +32,11 @@ jobs:
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          pip install -q kaggle pyyaml
+          [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          pip install -q -U kaggle pyyaml
           python ai/run_kaggle.py $(grep -v '^#' ai/queue.txt | grep yaml)
       - name: Save character art (first run only)
         if: steps.keys.outputs.ready == 'yes'
