@@ -13,23 +13,28 @@ scenes:
   - But what if they swapped and talked back?
   sky: '#9cd8ff'
   picture: A cow and a duck on a farm looking at each other, confused
+  background: a sunny farm with a cow and a duck
 - lines:
   - The cow said QUACK! The duck said MOO!
   - Momo laughed, ha ha, hoo hoo!
   sky: '#9cd8ff'
   picture: Cow quacking, duck mooing, Momo rolling with laughter
+  background: a farmyard with a pond
 - lines:
   - The dog says woof, the cat says meow,
   - Pip says tweet, so take a bow!
   sky: '#ffe6b3'
   picture: A dog and a cat bowing, Pip taking a bow
+  background: a garden with a dog house
 - lines:
   - The cat said WOOF! The dog said MEOW!
   - Silly, silly, stop it now!
   sky: '#ffe6b3'
   picture: Cat barking, dog meowing, Momo covering his eyes and giggling
+  background: a cosy porch with a cat basket
 - lines:
   - Moo and quack and woof and meow,
   - Everyone sing the right sound now!
   sky: '#9cd8ff'
   picture: All the animals singing together with Pip and Momo
+  background: a happy farm with many animals

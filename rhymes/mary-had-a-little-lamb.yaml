@@ -13,18 +13,22 @@ scenes:
   - Its fleece was white as snow.
   sky: '#87ceeb'
   picture: A girl with a fluffy white lamb in a meadow
+  background: a spring meadow with a white fluffy lamb
 - lines:
   - And everywhere that Mary went,
   - The lamb was sure to go.
   sky: '#87ceeb'
   picture: The lamb following her along a path, Pip flying along
+  background: a country path through flowers
 - lines:
   - It followed her to school one day,
   - Which was against the rule.
   sky: '#ffe6b3'
   picture: The lamb peeking into a little school classroom
+  background: a little village school house
 - lines:
   - It made the children laugh and play
   - To see a lamb at school.
   sky: '#ffe6b3'
   picture: Children laughing and patting the lamb, Momo smiling
+  background: a school playground with flowers

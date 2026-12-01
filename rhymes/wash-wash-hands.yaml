@@ -13,23 +13,28 @@ scenes:
   - Hiding on our hands, so cheeky!
   sky: '#c8f0d8'
   picture: Tiny cartoon germs with silly faces hiding on Momo's hands
+  background: a bright bathroom sink with soap
 - lines:
   - Soap and water, scrub scrub scrub,
   - Bubbles, bubbles, rub a rub!
   sky: '#bfe8ff'
   picture: Momo scrubbing hands with soap bubbles flying
+  background: a sink full of soap bubbles
 - lines:
   - Palms and backs and fingers too,
   - Bye bye germs, we're done with you!
   sky: '#bfe8ff'
   picture: Germs sliding away down the sink, waving bye
+  background: a clean sparkly sink
 - lines:
   - Shake and dry and clap clap clap,
   - Clean hands now, let's take a nap!
   sky: '#ffd6e8'
   picture: Momo drying hands with a towel then yawning
+  background: a cosy bathroom with a towel
 - lines:
   - Wash, wash, wash your hands,
   - Wash them clean, in every land!
   sky: '#c8f0d8'
   picture: Pip and Momo showing sparkling clean hands
+  background: a bright clean bathroom

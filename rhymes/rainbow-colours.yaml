@@ -13,18 +13,22 @@ scenes:
   - Orange like a pumpkin on the ground.
   sky: '#9cd8ff'
   picture: A strawberry and a pumpkin, Pip pointing
+  background: a strawberry and a pumpkin in a sunny garden
 - lines:
   - Yellow like the sun up high,
   - Green like leaves that wave goodbye.
   sky: '#ffe08a'
   picture: The sun and green leaves waving in the wind
+  background: a yellow sun and green leaves in a garden
 - lines:
   - Blue like the sea so wide,
   - Purple grapes we share inside.
   sky: '#8fc7ff'
   picture: Momo splashing in blue sea, a bunch of purple grapes
+  background: a blue sea beach with purple grapes
 - lines:
   - Colours, colours, all around,
   - Rainbow colours, look what we found!
   sky: '#9cd8ff'
   picture: A big rainbow over Pip and Momo jumping happily
+  background: a big rainbow over green hills

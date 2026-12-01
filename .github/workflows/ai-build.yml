@@ -1,0 +1,105 @@
+name: Make AI rhyme videos
+# Free Kaggle GPU makes the singing + painted art, then GitHub puts the video together.
+# Start it by editing ai/queue.txt (one rhyme file per line) or running it by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ai/queue.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    outputs:
+      rhymes: ${{ steps.q.outputs.rhymes }}
+      ready: ${{ steps.keys.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: keys
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KK: "${{ secrets.KAGGLE_KEY }}" }
+        run: |
+          if [ -z "$KU" ] || [ -z "$KK" ]; then echo "::warning::Add KAGGLE_USERNAME and KAGGLE_KEY secrets first"; echo "ready=no" >> $GITHUB_OUTPUT; else echo "ready=yes" >> $GITHUB_OUTPUT; fi
+      - id: q
+        run: echo "rhymes=$(grep -v '^#' ai/queue.txt | grep yaml | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        if: steps.keys.outputs.ready == 'yes'
+        with: { python-version: "3.11" }
+      - name: Run on Kaggle GPU
+        if: steps.keys.outputs.ready == 'yes'
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          pip install -q kaggle pyyaml
+          python ai/run_kaggle.py $(grep -v '^#' ai/queue.txt | grep yaml)
+      - name: Save character art (first run only)
+        if: steps.keys.outputs.ready == 'yes'
+        run: |
+          if [ -d ai_out/characters ] && [ ! -f assets/characters/pip.png ]; then
+            mkdir -p assets/characters/candidates
+            cp ai_out/characters/*.png assets/characters/candidates/
+            cp ai_out/characters/pip-1.png assets/characters/pip.png
+            cp ai_out/characters/momo-1.png assets/characters/momo.png
+            git config user.name rhyme-bot; git config user.email rhyme-bot@users.noreply.github.com
+            git add assets/characters && git commit -m "AI character art (pick another candidate any time)" && git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.keys.outputs.ready == 'yes'
+        with: { name: ai_out, path: ai_out/, retention-days: 14 }
+
+  video:
+    needs: gpu
+    if: needs.gpu.outputs.ready == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        rhyme: ${{ fromJson(needs.gpu.outputs.rhymes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }
+      - run: git pull --ff-only || true
+      - uses: actions/download-artifact@v4
+        with: { name: ai_out, path: ai_out }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q numpy pillow pyyaml soundfile librosa
+          mkdir -p assets/fonts
+          curl -sSL -o assets/fonts/title.ttf "https://github.com/google/fonts/raw/main/ofl/fredoka/Fredoka%5Bwdth,wght%5D.ttf" || rm -f assets/fonts/title.ttf
+          [ -f assets/characters/pip.png ] || { mkdir -p assets/characters; cp ai_out/characters/pip-1.png assets/characters/pip.png; cp ai_out/characters/momo-1.png assets/characters/momo.png; }
+      - id: slug
+        run: echo "slug=$(basename '${{ matrix.rhyme }}' .yaml)" >> $GITHUB_OUTPUT
+      - run: python pipeline/ai_video.py "${{ matrix.rhyme }}" ai_out
+      - name: Small preview for phones
+        run: |
+          mkdir -p previews
+          ffmpeg -loglevel error -y -i out/${{ steps.slug.outputs.slug }}/video.mp4 -vf scale=854:-2 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 128k previews/${{ steps.slug.outputs.slug }}.mp4
+          cp out/${{ steps.slug.outputs.slug }}/thumbnail.png previews/${{ steps.slug.outputs.slug }}.png
+      - uses: actions/upload-artifact@v4
+        with: { name: "ai-${{ steps.slug.outputs.slug }}", path: out/, retention-days: 30 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "aipreview-${{ steps.slug.outputs.slug }}", path: previews/, retention-days: 30 }
+
+  previews:
+    needs: video
+    if: always() && needs.video.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "aipreview-*", merge-multiple: true, path: previews }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: ai_out, path: raw }
+      - run: |
+          mkdir -p previews/characters && cp raw/characters/*.png previews/characters/ 2>/dev/null || true
+          cd previews && git init -q -b p
+          git config user.name rhyme-bot; git config user.email rhyme-bot@users.noreply.github.com
+          git add -A && git commit -qm "AI previews from run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:claude/project-thread-wrprvy-ai-previews

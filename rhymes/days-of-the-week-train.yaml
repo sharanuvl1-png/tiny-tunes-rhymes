@@ -13,23 +13,28 @@ scenes:
   - Seven days, let's sing again!
   sky: '#9cd8ff'
   picture: A colourful toy train with seven carriages, Pip as driver
+  background: a colourful toy train on a track through green hills
 - lines:
   - Monday, Tuesday, Wednesday too,
   - Thursday, Friday, choo choo choo!
   sky: '#9cd8ff'
   picture: The train chugging past hills, each carriage labelled with a colour
+  background: a toy train chugging past hills and flowers
 - lines:
   - Saturday is time to play,
   - Sunday is a family day!
   sky: '#ffe08a'
   picture: Momo playing in a park, then having a picnic with family
+  background: a sunny park with a picnic blanket
 - lines:
   - Seven days go round and round,
   - Hear the happy train sound!
   sky: '#9cd8ff'
   picture: The train going around a loop track, smoke puffs shaped like hearts
+  background: a looping train track through a toy town
 - lines:
   - Monday, Tuesday, Wednesday too,
   - Thursday, Friday, choo choo choo!
   sky: '#9cd8ff'
   picture: Pip and Momo waving from the train
+  background: a toy train station in sunshine
