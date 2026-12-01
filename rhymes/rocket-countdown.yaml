@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: rocket-countdown
+title: Rocket Countdown 10 to 1
+source: original
+tempo_bpm: 120
+key: C
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Pip and Momo build a rocket ship,
+  - Ready, steady, for a space trip!
+  sky: '#2a3d8f'
+  picture: Pip and Momo building a shiny red rocket under the stars
+- lines:
+  - Ten, nine, eight, seven, six,
+  - Buckle up and check the switch!
+  sky: '#1d2d6e'
+  picture: Inside the rocket, Momo buckling a seatbelt, counting
+- lines:
+  - Five, four, three, two, one,
+  - Blast off! Zoom! Oh what fun!
+  sky: '#141c4c'
+  picture: The rocket blasting off with fire and smoke, stars streaking
+- lines:
+  - Past the moon and round a star,
+  - Wave hello, we've come so far!
+  sky: '#0f1640'
+  picture: Rocket circling the moon and a big star, Pip waving
+- lines:
+  - Count back down and land with care,
+  - Home again, my teddy bear!
+  sky: '#1d2d6e'
+  picture: Rocket landing gently, Momo hugging his teddy bear

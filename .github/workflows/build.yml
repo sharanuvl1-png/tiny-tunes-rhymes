@@ -25,9 +25,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-color-emoji
           pip install -q numpy pillow pyyaml soundfile pyworld piper-tts
           mkdir -p voices
-          base=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/jenny_dioco/medium
-          curl -sSL -o voices/v.onnx $base/en_GB-jenny_dioco-medium.onnx
-          curl -sSL -o voices/v.onnx.json $base/en_GB-jenny_dioco-medium.onnx.json
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/cori/high
+          curl -sSL -o voices/v.onnx $base/en_GB-cori-high.onnx
+          curl -sSL -o voices/v.onnx.json $base/en_GB-cori-high.onnx.json
       - name: Write a new rhyme
         if: ${{ github.event.inputs.idea != '' && github.event_name == 'workflow_dispatch' }}
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }

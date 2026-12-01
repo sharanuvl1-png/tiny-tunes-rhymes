@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: silly-animal-sounds
+title: Silly Animal Sounds
+source: original
+tempo_bpm: 116
+key: G
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - The cow says moo, the duck says quack,
+  - But what if they swapped and talked back?
+  sky: '#9cd8ff'
+  picture: A cow and a duck on a farm looking at each other, confused
+- lines:
+  - The cow said QUACK! The duck said MOO!
+  - Momo laughed, ha ha, hoo hoo!
+  sky: '#9cd8ff'
+  picture: Cow quacking, duck mooing, Momo rolling with laughter
+- lines:
+  - The dog says woof, the cat says meow,
+  - Pip says tweet, so take a bow!
+  sky: '#ffe6b3'
+  picture: A dog and a cat bowing, Pip taking a bow
+- lines:
+  - The cat said WOOF! The dog said MEOW!
+  - Silly, silly, stop it now!
+  sky: '#ffe6b3'
+  picture: Cat barking, dog meowing, Momo covering his eyes and giggling
+- lines:
+  - Moo and quack and woof and meow,
+  - Everyone sing the right sound now!
+  sky: '#9cd8ff'
+  picture: All the animals singing together with Pip and Momo

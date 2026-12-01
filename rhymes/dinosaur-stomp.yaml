@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: dinosaur-stomp
+title: The Dinosaur Stomp
+source: original
+tempo_bpm: 108
+key: E
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Stomp, stomp, here comes Dino Dee,
+  - Big green dinosaur, friendly as can be!
+  sky: '#ffd699'
+  picture: A big friendly green dinosaur stomping through a jungle
+- lines:
+  - Stomp to the left and stomp to the right,
+  - Wiggle your tail with all your might!
+  sky: '#ffd699'
+  picture: The dinosaur and Momo stomping and wiggling tails
+- lines:
+  - Roar like a dino, ROAR ROAR ROAR,
+  - Then whisper softly, roar no more.
+  sky: '#f6c98b'
+  picture: The dinosaur roaring, then putting a finger to its lips
+- lines:
+  - Dino Dee is tired, what a day,
+  - Time to rest, then back to play!
+  sky: '#9fe0b0'
+  picture: The dinosaur curling up for a nap under a palm tree
+- lines:
+  - Stomp, stomp, here comes Dino Dee,
+  - Stomp along with Pip and me!
+  sky: '#ffd699'
+  picture: Everyone stomping in a line, dancing

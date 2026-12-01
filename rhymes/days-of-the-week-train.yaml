@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: days-of-the-week-train
+title: Days of the Week Train
+source: original
+tempo_bpm: 120
+key: G
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Choo choo, all aboard the train,
+  - Seven days, let's sing again!
+  sky: '#9cd8ff'
+  picture: A colourful toy train with seven carriages, Pip as driver
+- lines:
+  - Monday, Tuesday, Wednesday too,
+  - Thursday, Friday, choo choo choo!
+  sky: '#9cd8ff'
+  picture: The train chugging past hills, each carriage labelled with a colour
+- lines:
+  - Saturday is time to play,
+  - Sunday is a family day!
+  sky: '#ffe08a'
+  picture: Momo playing in a park, then having a picnic with family
+- lines:
+  - Seven days go round and round,
+  - Hear the happy train sound!
+  sky: '#9cd8ff'
+  picture: The train going around a loop track, smoke puffs shaped like hearts
+- lines:
+  - Monday, Tuesday, Wednesday too,
+  - Thursday, Friday, choo choo choo!
+  sky: '#9cd8ff'
+  picture: Pip and Momo waving from the train

@@ -48,7 +48,9 @@ def photo(path, w, h):
 
 EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 # keyword in the scene's lyrics/picture -> emoji drawn as a bouncing prop
-PROPS = [("rain", "🌧️"), ("banana", "🍌"), ("strawberr", "🍓"), ("pumpkin", "🎃"), ("grape", "🍇"),
+PROPS = [("rocket", "🚀"), ("dinosaur", "🦖"), ("dino", "🦕"), ("germ", "🦠"), ("soap", "🧼"),
+         ("train", "🚂"), ("pizza", "🍕"), ("window", "🪟"), ("teddy", "🧸"), ("picnic", "🧺"),
+         ("palm", "🌴"), ("seatbelt", "💺"), ("roar", "🦖"), ("rain", "🌧️"), ("banana", "🍌"), ("strawberr", "🍓"), ("pumpkin", "🎃"), ("grape", "🍇"),
          ("sheep", "🐑"), ("lamb", "🐑"), ("wool", "🧶"), ("clock", "🕰️"), ("mouse", "🐭"),
          ("boat", "⛵"), ("duck", "🦆"), ("spider", "🕷️"), ("umbrella", "☂️"), ("rainbow", "🌈"),
          ("toothbrush", "🪥"), ("teeth", "🪥"), ("bubble", "🫧"), ("tub", "🛁"), ("towel", "🧺"),

@@ -1,0 +1,35 @@
+# ORIGINAL rhyme written for this channel. Owned by you.
+slug: shapes-everywhere
+title: Shapes Are Everywhere
+source: original
+tempo_bpm: 104
+key: F
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - A circle is round like a ball,
+  - Rolling, rolling down the hall!
+  sky: '#bfe8ff'
+  picture: A ball rolling down a hallway, Momo chasing it
+- lines:
+  - A square has four sides the same,
+  - Like a window in a frame!
+  sky: '#ffe6b3'
+  picture: A square window with Pip peeking out
+- lines:
+  - A triangle, one, two, three,
+  - Like a slice of pizza for me!
+  sky: '#ffd6a0'
+  picture: A pizza slice triangle, Momo taking a bite
+- lines:
+  - A star has five points that shine,
+  - Twinkle in the sky so fine!
+  sky: '#1d2d6e'
+  picture: A star shape glowing in the night sky
+- lines:
+  - Shapes, shapes, look and see,
+  - Shapes are everywhere for me!
+  sky: '#bfe8ff'
+  picture: Pip and Momo pointing at shapes all around them
