@@ -1,0 +1,34 @@
+# Original song written for this channel (Episode 1: Tia Can't Sleep).
+slug: ep01-little-lights
+title: Little Lights in the Night
+source: original
+tempo_bpm: 80
+key: F
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - When the lamp goes off and the room turns blue,
+  - The stars come out to shine for you.
+  - Twinkle here and twinkle there,
+  - Little lights are everywhere!
+  sky: '#1b2a6b'
+  picture: A cosy child's bedroom at night, stars twinkling through the window
+  background: a cosy child's bedroom at night, stars twinkling through the open window, soft moonlight
+- lines:
+  - Goodnight, goodnight, no need to fear,
+  - Your friends and the stars are always near.
+  - Close your eyes and dream so bright,
+  - Little lights in the night!
+  sky: '#24347f'
+  picture: A starry night sky with a gentle smiling moon above a little village
+  background: a starry night sky with a gentle smiling moon above a quiet little village
+- lines:
+  - Goodnight, goodnight, no need to fear,
+  - Your friends and the stars are always near.
+  - Close your eyes and dream so bright,
+  - Little lights in the night!
+  sky: '#1b2a6b'
+  picture: A cosy bedroom glowing softly with starlight
+  background: a cosy bedroom glowing softly with starlight, a small star lantern on the bedside table

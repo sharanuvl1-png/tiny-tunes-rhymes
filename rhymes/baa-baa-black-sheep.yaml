@@ -1,0 +1,40 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: baa-baa-black-sheep
+title: Baa Baa Black Sheep
+source: public-domain
+tempo_bpm: 100
+key: C
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - Baa, baa, black sheep,
+  - Have you any wool?
+  sky: '#87ceeb'
+  picture: A fluffy black sheep on a green farm, Pip asking it a question
+  background: a sunny green farm with a red barn and a fluffy black sheep
+- lines:
+  - Yes sir, yes sir,
+  - Three bags full!
+  sky: '#87ceeb'
+  picture: The sheep proudly showing three big bags of wool
+  background: three big bags of wool next to a barn
+- lines:
+  - One for the master,
+  - And one for the dame,
+  sky: '#9fd8f0'
+  picture: Momo carrying one bag, a second bag on a cart
+  background: a farm cart with a bag of wool on a country path
+- lines:
+  - And one for the little boy
+  - Who lives down the lane.
+  sky: '#f6c98b'
+  picture: A little cottage down a country lane at sunset
+  background: a little cottage at the end of a country lane at sunset
+- lines:
+  - Baa, baa, black sheep,
+  - Have you any wool?
+  sky: '#87ceeb'
+  picture: The sheep, Pip and Momo waving together
+  background: a happy farm meadow with sheep and flowers

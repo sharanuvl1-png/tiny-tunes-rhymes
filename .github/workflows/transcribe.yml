@@ -1,0 +1,23 @@
+name: Time lyrics from a song
+on:
+  push:
+    paths: ["tools/transcribe/**"]
+  workflow_dispatch:
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install faster-whisper soundfile
+      - run: python tools/transcribe/transcribe.py
+      - name: Save timings to a side branch
+        run: |
+          mkdir /tmp/o && cp timings.json transcript.md /tmp/o/
+          cd /tmp/o && git init -q -b main && git add . \
+            && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm timings \
+            && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/project-thread-wrprvy-timings

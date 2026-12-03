@@ -4,20 +4,42 @@ title: Twinkle Twinkle Little Star
 source: public-domain
 tempo_bpm: 92
 key: C
-characters: [Pip, Momo]
+characters:
+- Pip
+- Momo
 scenes:
-  - lines: ["Twinkle, twinkle, little star,", "How I wonder what you are!"]
-    sky: "#1b2a6b"
-    picture: "Pip the green parrot and Momo the baby elephant lying on a grassy hill at night, looking up at one big smiling star, soft watercolour, kids picture book style"
-  - lines: ["Up above the world so high,", "Like a diamond in the sky."]
-    sky: "#24347f"
-    picture: "The smiling star floating high above a tiny round world, Pip flying up towards it, sparkles, soft watercolour"
-  - lines: ["When the blazing sun is gone,", "When he nothing shines upon,"]
-    sky: "#f08a4b"
-    picture: "A sleepy orange sun setting behind hills, Momo yawning, warm sunset colours"
-  - lines: ["Then you show your little light,", "Twinkle, twinkle, all the night."]
-    sky: "#16205a"
-    picture: "Many little stars lighting up a village at night, Pip and Momo waving, cosy and calm"
-  - lines: ["Twinkle, twinkle, little star,", "How I wonder what you are!"]
-    sky: "#1b2a6b"
-    picture: "Pip and Momo asleep under a blanket of stars, the big star winking, gentle and calm"
+- lines:
+  - Twinkle, twinkle, little star,
+  - How I wonder what you are!
+  sky: '#1b2a6b'
+  picture: Pip the green parrot and Momo the baby elephant lying on a grassy hill
+    at night, looking up at one big smiling star, soft watercolour, kids picture book
+    style
+  background: a grassy hill at night under a sky full of stars, one big glowing star
+- lines:
+  - Up above the world so high,
+  - Like a diamond in the sky.
+  sky: '#24347f'
+  picture: The smiling star floating high above a tiny round world, Pip flying up
+    towards it, sparkles, soft watercolour
+  background: a tiny round planet floating in a starry sky, sparkles
+- lines:
+  - When the blazing sun is gone,
+  - When he nothing shines upon,
+  sky: '#f08a4b'
+  picture: A sleepy orange sun setting behind hills, Momo yawning, warm sunset colours
+  background: orange sunset behind rolling green hills
+- lines:
+  - Then you show your little light,
+  - Twinkle, twinkle, all the night.
+  sky: '#16205a'
+  picture: Many little stars lighting up a village at night, Pip and Momo waving,
+    cosy and calm
+  background: a cosy little village at night lit by stars
+- lines:
+  - Twinkle, twinkle, little star,
+  - How I wonder what you are!
+  sky: '#1b2a6b'
+  picture: Pip and Momo asleep under a blanket of stars, the big star winking, gentle
+    and calm
+  background: a starry night sky over a quiet meadow

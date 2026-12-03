@@ -1,3 +1,6 @@
 out/
 voices/
 __pycache__/
+ai_out/
+ai_kernel/
+ai_test/

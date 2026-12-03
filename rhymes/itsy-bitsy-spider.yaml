@@ -1,0 +1,34 @@
+# Public-domain rhyme (traditional). Extra verses with Pip and Momo are original.
+slug: itsy-bitsy-spider
+title: Itsy Bitsy Spider
+source: public-domain
+tempo_bpm: 96
+key: D
+characters:
+- Pip
+- Momo
+scenes:
+- lines:
+  - The itsy bitsy spider
+  - Climbed up the water spout.
+  sky: '#9cc9e8'
+  picture: A cute little spider climbing a garden water spout
+  background: a garden wall with a water spout and a tiny spider
+- lines:
+  - Down came the rain
+  - And washed the spider out.
+  sky: '#7a9cc0'
+  picture: Rain pouring down, the spider sliding out with a splash
+  background: a rainy garden with rain pouring from a water spout
+- lines:
+  - Out came the sun
+  - And dried up all the rain,
+  sky: '#ffe08a'
+  picture: A big happy sun drying the garden
+  background: a sunny garden with a big smiling sun
+- lines:
+  - And the itsy bitsy spider
+  - Climbed up the spout again.
+  sky: '#9cd8ff'
+  picture: The spider bravely climbing again, Pip cheering
+  background: a garden water spout in bright sunshine

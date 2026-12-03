@@ -1,0 +1,86 @@
+name: Make many rhyme videos
+# Push new/changed rhyme files -> builds those. Pipeline changes or a manual run -> builds every rhyme.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["rhymes/**", "pipeline/music.py", "pipeline/animate.py", "pipeline/characters.py", "pipeline/make.py"]
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      rhymes: ${{ steps.pick.outputs.rhymes }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: pick
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = push ] && [ -n "$before" ] && ! echo "$before" | grep -q '^0*$' && git cat-file -e "$before" 2>/dev/null; then
+            if git diff --name-only "$before" "${{ github.sha }}" | grep -q '^pipeline/'; then
+              files=$(ls rhymes/*.yaml)   # the look/sound changed: rebuild everything
+            else
+              files=$(git diff --name-only --diff-filter=AM "$before" "${{ github.sha }}" -- 'rhymes/*.yaml')
+            fi
+          else
+            files=$(ls rhymes/*.yaml)
+          fi
+          echo "rhymes=$(printf '%s\n' $files | jq -R . | jq -sc 'map(select(length>0))')" >> $GITHUB_OUTPUT
+          echo "$files"
+
+  build:
+    needs: list
+    if: ${{ needs.list.outputs.rhymes != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        rhyme: ${{ fromJson(needs.list.outputs.rhymes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-color-emoji
+          pip install -q numpy pillow pyyaml soundfile pyworld piper-tts
+          mkdir -p voices
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_GB/cori/high
+          curl -sSL -o voices/v.onnx $base/en_GB-cori-high.onnx
+          curl -sSL -o voices/v.onnx.json $base/en_GB-cori-high.onnx.json
+      - id: slug
+        run: echo "slug=$(basename '${{ matrix.rhyme }}' .yaml)" >> $GITHUB_OUTPUT
+      - run: python pipeline/make.py "${{ matrix.rhyme }}" --voice voices/v.onnx
+      - name: Small preview for phones
+        run: |
+          s=${{ steps.slug.outputs.slug }}
+          mkdir -p previews
+          ffmpeg -loglevel error -y -i out/$s/video.mp4 -vf scale=854:-2 -c:v libx264 -crf 28 -preset veryfast -c:a aac -b:a 96k previews/$s.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.slug.outputs.slug }}
+          path: out/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ steps.slug.outputs.slug }}
+          path: previews/
+          retention-days: 30
+
+  previews:
+    # Puts small previews on a side branch so they can be watched/shared easily.
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "preview-*", merge-multiple: true, path: previews }
+      - run: |
+          cd previews
+          git init -q -b previews
+          git config user.name rhyme-bot; git config user.email rhyme-bot@users.noreply.github.com
+          git add -A && git commit -qm "Previews from run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews:claude/project-thread-wrprvy-previews
