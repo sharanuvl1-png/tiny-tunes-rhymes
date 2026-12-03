@@ -1,4 +1,2 @@
-# Rhymes to make in the AI style (one per line). Saving this file starts a build. Run 9.
-rhymes/twinkle-twinkle.yaml
-rhymes/rocket-countdown.yaml
-rhymes/silly-animal-sounds.yaml
+# Rhymes to make in the AI style (one per line). Saving this file starts a build. Run 10.
+rhymes/ep01-little-lights.yaml
