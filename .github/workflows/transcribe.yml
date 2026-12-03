@@ -17,7 +17,7 @@ jobs:
       - run: python tools/transcribe/transcribe.py
       - name: Save timings to a side branch
         run: |
-          mkdir /tmp/o && cp timings.json /tmp/o/
+          mkdir /tmp/o && cp timings.json transcript.md /tmp/o/
           cd /tmp/o && git init -q -b main && git add . \
             && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm timings \
             && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/project-thread-wrprvy-timings
